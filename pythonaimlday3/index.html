@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-B2ootaw-.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-CxL0S8W7.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-D9fedIX3.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-BTCkDNvf.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-DU3aDxX5.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-CLVRCuM9.ttf" as="font" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        var scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          var element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          var hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          var newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((entries) => {
+          setHeight();
+        });
+        resizeObserver.observe(obj.contentWindow.document.body);
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>day3</title>
+    <script type="module" crossorigin src="./assets/index-D4bXoNM3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrH6PPjG.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    <marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.15.0%22%0Aapp%20%3D%20marimo.App()%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20return%20(mo%2C)%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20lesson_images(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%202.1%20Images%20as%20Data%20(Concepts%20%26%20Lessons)%0A%0A%20%20%20%20In%20Python%2C%20images%20are%20just%20**arrays%20of%20pixels**%3A%0A%20%20%20%20-%20A%20grayscale%20image%20is%20a%202D%20array%20(height%20%C3%97%20width).%0A%20%20%20%20-%20A%20color%20image%20(RGB)%20is%20a%203D%20array%20(height%20%C3%97%20width%20%C3%97%203%20channels).%0A%0A%20%20%20%20%23%23%23%20Common%20Libraries%0A%20%20%20%20-%20**Pillow%20(PIL)**%20%E2%86%92%20Easy%20for%20opening%2C%20resizing%2C%20and%20saving%20images.%0A%20%20%20%20-%20**NumPy**%20%E2%86%92%20Turns%20an%20image%20into%20a%20numerical%20array%20for%20processing.%0A%20%20%20%20-%20**scikit-image**%20%E2%86%92%20Higher-level%20image%20processing.%0A%20%20%20%20-%20(Optional%3A%20OpenCV%2C%20but%20heavy%20to%20install.)%0A%0A%20%20%20%20%23%23%23%20Example%20Workflow%20(with%20Pillow)%0A%20%20%20%20%60%60%60python%0A%20%20%20%20from%20PIL%20import%20Image%0A%20%20%20%20import%20numpy%20as%20np%0A%0A%20%20%20%20%23%20Load%20image%0A%20%20%20%20img%20%3D%20Image.open(%22plant.jpg%22)%0A%0A%20%20%20%20%23%20Convert%20to%20grayscale%0A%20%20%20%20gray%20%3D%20img.convert(%22L%22)%0A%0A%20%20%20%20%23%20Resize%0A%20%20%20%20resized%20%3D%20img.resize((100%2C%20100))%0A%0A%20%20%20%20%23%20Convert%20to%20array%0A%20%20%20%20arr%20%3D%20np.array(gray)%0A%20%20%20%20print(arr.shape)%20%20%20%23%20(100%2C%20100)%0A%20%20%20%20%60%60%60%0A%0A%20%20%20%20%23%23%23%20Basic%20Image%20Operations%0A%20%20%20%20-%20**Resizing**%20%E2%86%92%20%60img.resize((width%2C%20height))%60%0A%20%20%20%20-%20**Grayscale%20conversion**%20%E2%86%92%20%60img.convert(%22L%22)%60%0A%20%20%20%20-%20**Cropping**%20%E2%86%92%20%60img.crop((x1%2C%20y1%2C%20x2%2C%20y2))%60%0A%20%20%20%20-%20**Pixel%20access**%20%E2%86%92%20%60arr%5By%2C%20x%5D%60%0A%20%20%20%20-%20**Thresholding**%20%E2%86%92%20Turn%20image%20into%20black%20%26%20white%20based%20on%20pixel%20values%0A%0A%20%20%20%20%23%23%23%20Example%3A%20Thresholding%0A%20%20%20%20%60%60%60python%0A%20%20%20%20thresholded%20%3D%20(arr%20%3E%20128)%20*%20255%0A%20%20%20%20Image.fromarray(thresholded.astype(%22uint8%22)).show()%0A%20%20%20%20%60%60%60%0A%0A%20%20%20%20%23%23%23%20Why%20This%20Matters%20for%20AI%2FML%0A%20%20%20%20-%20Image%20classifiers%20don%E2%80%99t%20%22see%22%20pictures%20like%20humans%20%E2%80%94%20they%20only%20see%20numbers.%0A%20%20%20%20-%20Converting%20an%20image%20into%20an%20array%20is%20the%20first%20step%20for%20any%20AI%2FML%20pipeline.%0A%20%20%20%20-%20Preprocessing%20(resize%2C%20normalize%2C%20grayscale)%20makes%20training%20faster%20and%20more%20accurate.%0A%0A%20%20%20%20---%0A%20%20%20%20**Further%20Reading%3A**%0A%20%20%20%20-%20Pillow%20Docs%20%E2%86%92%20%5Bhttps%3A%2F%2Fpillow.readthedocs.io%2F%5D(https%3A%2F%2Fpillow.readthedocs.io%2F)%0A%20%20%20%20-%20scikit-image%20Tutorials%20%E2%86%92%20%5Bhttps%3A%2F%2Fscikit-image.org%2Fdocs%2Fstable%2F%5D(https%3A%2F%2Fscikit-image.org%2Fdocs%2Fstable%2F)%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20intro_ml(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%202.2%20Introduction%20to%20Machine%20Learning%20Concepts%0A%20%20%20%20We'll%20learn%3A%0A%20%20%20%20-%20What%20is%20ML%20(supervised%20vs%20unsupervised)%0A%20%20%20%20-%20Typical%20ML%20workflow%3A%0A%20%20%20%20%20%20-%20dataset%20%E2%86%92%20split%20%E2%86%92%20train%20%E2%86%92%20evaluate%20%E2%86%92%20predict%0A%20%20%20%20-%20Why%20ML%20needs%20lots%20of%20data%20(setting%20realistic%20expectations)%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20regression_example()%3A%0A%20%20%20%20import%20pandas%20as%20pd%0A%20%20%20%20from%20sklearn.model_selection%20import%20train_test_split%0A%20%20%20%20from%20sklearn.linear_model%20import%20LinearRegression%0A%20%20%20%20from%20sklearn.metrics%20import%20mean_squared_error%0A%0A%20%20%20%20%23%20Example%20dataset%3A%20Rainfall%20vs%20Yield%0A%20%20%20%20regression_data%20%3D%20%7B%0A%20%20%20%20%20%20%20%20%22Rainfall%22%3A%20%5B1200%2C%201350%2C%201100%2C%201400%2C%201500%2C%201600%5D%2C%0A%20%20%20%20%20%20%20%20%22Yield%22%3A%20%5B3.5%2C%204.0%2C%203.2%2C%204.3%2C%204.6%2C%205.0%5D%2C%0A%20%20%20%20%7D%0A%20%20%20%20regression_df%20%3D%20pd.DataFrame(regression_data)%0A%0A%20%20%20%20X_vals%20%3D%20regression_df%5B%5B%22Rainfall%22%5D%5D%0A%20%20%20%20y_vals%20%3D%20regression_df%5B%22Yield%22%5D%0A%0A%20%20%20%20%23%20Train%2Ftest%20split%0A%20%20%20%20X_train_vals%2C%20X_test_vals%2C%20y_train_vals%2C%20y_test_vals%20%3D%20train_test_split(%0A%20%20%20%20%20%20%20%20X_vals%2C%20y_vals%2C%20test_size%3D0.2%2C%20random_state%3D42%0A%20%20%20%20)%0A%0A%20%20%20%20%23%20Train%20model%0A%20%20%20%20regression_model%20%3D%20LinearRegression()%0A%20%20%20%20regression_model.fit(X_train_vals%2C%20y_train_vals)%0A%0A%20%20%20%20%23%20Predict%0A%20%20%20%20y_preds%20%3D%20regression_model.predict(X_test_vals)%0A%0A%20%20%20%20%23%20Evaluate%0A%20%20%20%20mse_result%20%3D%20mean_squared_error(y_test_vals%2C%20y_preds)%0A%0A%20%20%20%20print(f'Mean%20squared%20error%3A%20%7Bmse_result%7D')%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20exercise_ml(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%23%20Exercise%0A%20%20%20%201.%20Create%20your%20own%20small%20dataset%20(e.g.%2C%20%60study_hours%60%20vs%20%60exam_score%60).%20%20%0A%20%20%20%202.%20Split%20into%20train%2Ftest.%20%20%0A%20%20%20%203.%20Train%20a%20regression%20model.%20%20%0A%20%20%20%204.%20Evaluate%20with%20**Mean%20Squared%20Error**.%20%20%0A%0A%20%20%20%20**Helpful%20link%3A**%20%5BScikit-learn%20User%20Guide%5D(https%3A%2F%2Fscikit-learn.org%2Fstable%2Fuser_guide.html)%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20references_day3(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%20References%20%26%20Resources%0A%20%20%20%20-%20Pillow%20Documentation%20%E2%86%92%20%5Bhttps%3A%2F%2Fpillow.readthedocs.io%2F%5D(https%3A%2F%2Fpillow.readthedocs.io%2F)%0A%20%20%20%20-%20NumPy%20Quickstart%20%E2%86%92%20%5Bhttps%3A%2F%2Fnumpy.org%2Fdoc%2Fstable%2Fuser%2Fquickstart.html%5D(https%3A%2F%2Fnumpy.org%2Fdoc%2Fstable%2Fuser%2Fquickstart.html)%0A%20%20%20%20-%20scikit-learn%20User%20Guide%20%E2%86%92%20%5Bhttps%3A%2F%2Fscikit-learn.org%2Fstable%2Fuser_guide.html%5D(https%3A%2F%2Fscikit-learn.org%2Fstable%2Fuser_guide.html)%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <!-- This is a portal for the data editor to render in -->
+    <div id="portal" data-testid="glide-portal" style="position: fixed; left: 0; top: 0; z-index: 9999"></div>
+    <script data-marimo="true">
+      window.__MARIMO_MOUNT_CONFIG__ = {
+            "filename": "notebook.py",
+            "mode": "edit",
+            "version": "0.15.0",
+            "serverToken": "unused",
+            "config": {"ai": {"models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "copilot": false}, "display": {"cell_output": "above", "code_editor_font_size": 14, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": false, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": true}}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": true, "auto_reload": "off", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "compact"},
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+        };
+    </script>
+  </body>
+</html>
