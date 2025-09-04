@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-B2ootaw-.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-CxL0S8W7.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-D9fedIX3.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-BTCkDNvf.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-DU3aDxX5.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-CLVRCuM9.ttf" as="font" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        var scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          var element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          var hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          var newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((entries) => {
+          setHeight();
+        });
+        resizeObserver.observe(obj.contentWindow.document.body);
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>day2</title>
+    <script type="module" crossorigin src="./assets/index-D4bXoNM3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrH6PPjG.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    <marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.15.0%22%0Aapp%20%3D%20marimo.App()%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20return%20(mo%2C)%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20intro_data(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%202.1%20Working%20with%20Data%0A%20%20%20%20We'll%20learn%20how%20to%3A%0A%20%20%20%20-%20Read%20and%20write%20files%20(CSV%2C%20JSON%2C%20Excel%20basics)%0A%20%20%20%20-%20Use%20NumPy%20for%20numerical%20operations%0A%20%20%20%20-%20Use%20Pandas%20for%20tabular%20datasets%0A%20%20%20%20-%20Do%20basic%20data%20cleaning%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20file_handling()%3A%0A%20%20%20%20import%20pandas%20as%20pd%0A%0A%20%20%20%20%23%20Example%20CSV%20data%20(simulate%20small%20crop%20dataset)%0A%20%20%20%20crop_data_dict%20%3D%20%7B%0A%20%20%20%20%20%20%20%20%22Year%22%3A%20%5B2020%2C%202021%2C%202022%2C%202023%5D%2C%0A%20%20%20%20%20%20%20%20%22Yield%22%3A%20%5B3.5%2C%204.0%2C%204.2%2C%20None%5D%2C%20%20%23%20Notice%20the%20missing%20value%0A%20%20%20%20%20%20%20%20%22Rainfall%22%3A%20%5B1200%2C%201350%2C%201100%2C%201400%5D%2C%0A%20%20%20%20%7D%0A%20%20%20%20crop_data_df%20%3D%20pd.DataFrame(crop_data_dict)%0A%20%20%20%20crop_data_df.to_csv(%22crop_data.csv%22%2C%20index%3DFalse)%0A%0A%20%20%20%20%23%20Load%20back%20CSV%0A%20%20%20%20crop_data_loaded%20%3D%20pd.read_csv(%22crop_data.csv%22)%0A%0A%20%20%20%20crop_data_loaded%0A%20%20%20%20return%20(crop_data_loaded%2C)%0A%0A%0A%40app.cell%0Adef%20clean_missing(crop_data_loaded)%3A%0A%20%20%20%20%23%20Fill%20missing%20values%20with%20mean%0A%20%20%20%20crop_data_cleaned%20%3D%20crop_data_loaded.fillna(crop_data_loaded%5B%22Yield%22%5D.mean())%0A%0A%20%20%20%20crop_data_cleaned%0A%20%20%20%20return%20(crop_data_cleaned%2C)%0A%0A%0A%40app.cell%0Adef%20numpy_example()%3A%0A%20%20%20%20import%20numpy%20as%20np%0A%0A%20%20%20%20num_array%20%3D%20np.array(%5B1%2C%202%2C%203%2C%204%2C%205%5D)%0A%20%20%20%20num_mean%20%3D%20np.mean(num_array)%0A%20%20%20%20num_std%20%3D%20np.std(num_array)%0A%0A%20%20%20%20print(f'Array%3A%20%7Bnum_array%7D')%0A%20%20%20%20print(f'Mean%3A%20%7Bnum_mean%7D')%0A%20%20%20%20print(f'Standard%20Deviation%3A%20%7Bnum_std%7D')%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20pandas_summary(crop_data_cleaned)%3A%0A%20%20%20%20avg_yield_value%20%3D%20crop_data_cleaned%5B%22Yield%22%5D.mean()%0A%20%20%20%20avg_rainfall_value%20%3D%20crop_data_cleaned%5B%22Rainfall%22%5D.mean()%0A%0A%20%20%20%20print(f'Average%20Yield%20Value%3A%20%7Bavg_yield_value%7D')%0A%20%20%20%20print(f'Average%20Rainfall%20Value%3A%20%7Bavg_rainfall_value%7D')%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20intro_visuals(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%202.1%20Visualization%20Basics%0A%20%20%20%20We'll%20use%3A%0A%20%20%20%20-%20**Matplotlib**%20for%20plots%2C%20bar%20charts%2C%20histograms%0A%20%20%20%20-%20**Seaborn**%20for%20correlations%20and%20distributions%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20matplotlib_example(crop_data_cleaned)%3A%0A%20%20%20%20def%20_()%3A%0A%20%20%20%20%20%20%20%20import%20matplotlib.pyplot%20as%20plt%0A%0A%20%20%20%20%20%20%20%20plt.plot(crop_data_cleaned%5B%22Year%22%5D%2C%20crop_data_cleaned%5B%22Yield%22%5D%2C%20marker%3D%22o%22)%0A%20%20%20%20%20%20%20%20plt.title(%22Crop%20Yield%20Over%20Years%22)%0A%20%20%20%20%20%20%20%20plt.xlabel(%22Year%22)%0A%20%20%20%20%20%20%20%20plt.ylabel(%22Yield%20(tons%2Fhectare)%22)%0A%20%20%20%20%20%20%20%20return%20plt.show()%0A%0A%0A%20%20%20%20_()%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20seaborn_example(crop_data_cleaned)%3A%0A%20%20%20%20import%20seaborn%20as%20sns%0A%20%20%20%20import%20matplotlib.pyplot%20as%20plt%0A%0A%20%20%20%20sns.scatterplot(x%3D%22Rainfall%22%2C%20y%3D%22Yield%22%2C%20data%3Dcrop_data_cleaned)%0A%20%20%20%20plt.title(%22Rainfall%20vs%20Yield%22)%0A%20%20%20%20plt.show()%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20exercise_section(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%23%20Exercise%0A%20%20%20%201.%20Load%20your%20own%20CSV%20dataset%20(or%20modify%20%60crop_data.csv%60).%0A%20%20%20%202.%20Clean%20missing%20values.%0A%20%20%20%203.%20Find%20the%20average%20of%20a%20numeric%20column.%0A%20%20%20%204.%20Make%20at%20least%20**two%20plots**%20(line%20chart%20%2B%20scatter%20plot).%0A%0A%20%20%20%20**Tip%3A**%20Use%20the%20Pandas%20docs%20if%20stuck%20%F0%9F%91%89%20%5Bhttps%3A%2F%2Fpandas.pydata.org%2Fdocs%2F%5D(https%3A%2F%2Fpandas.pydata.org%2Fdocs%2F)%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20references_section(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%20References%20%26%20Resources%0A%20%20%20%20-%20Pandas%20Documentation%20%E2%86%92%20%5Bhttps%3A%2F%2Fpandas.pydata.org%2Fdocs%2F%5D(https%3A%2F%2Fpandas.pydata.org%2Fdocs%2F)%0A%20%20%20%20-%20NumPy%20Quickstart%20%E2%86%92%20%5Bhttps%3A%2F%2Fnumpy.org%2Fdoc%2Fstable%2Fuser%2Fquickstart.html%5D(https%3A%2F%2Fnumpy.org%2Fdoc%2Fstable%2Fuser%2Fquickstart.html)%0A%20%20%20%20-%20Matplotlib%20Tutorials%20%E2%86%92%20%5Bhttps%3A%2F%2Fmatplotlib.org%2Fstable%2Ftutorials%2Findex.html%5D(https%3A%2F%2Fmatplotlib.org%2Fstable%2Ftutorials%2Findex.html)%0A%20%20%20%20-%20Seaborn%20User%20Guide%20%E2%86%92%20%5Bhttps%3A%2F%2Fseaborn.pydata.org%2Ftutorial.html%5D(https%3A%2F%2Fseaborn.pydata.org%2Ftutorial.html)%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <!-- This is a portal for the data editor to render in -->
+    <div id="portal" data-testid="glide-portal" style="position: fixed; left: 0; top: 0; z-index: 9999"></div>
+    <script data-marimo="true">
+      window.__MARIMO_MOUNT_CONFIG__ = {
+            "filename": "notebook.py",
+            "mode": "edit",
+            "version": "0.15.0",
+            "serverToken": "unused",
+            "config": {"ai": {"models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "copilot": false}, "display": {"cell_output": "above", "code_editor_font_size": 14, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": false, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": true}}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": true, "auto_reload": "off", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "compact"},
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+        };
+    </script>
+  </body>
+</html>

@@ -1,205 +1,156 @@
+# Day 2: Working with Data & Visualization
+# Training Curriculum - Introduction to Python & AI/ML with Python
+# Using Marimo Notebooks
+
 import marimo
 
-__generated_with = "0.9.1"
+__generated_with = "0.15.0"
 app = marimo.App()
 
+
 @app.cell
-def __():
+def _():
     import marimo as mo
+    return (mo,)
+
+
+@app.cell(hide_code=True)
+def intro_data(mo):
+    mo.md(
+        r"""
+    ## 2.1 Working with Data
+    We'll learn how to:
+    - Read and write files (CSV, JSON, Excel basics)
+    - Use NumPy for numerical operations
+    - Use Pandas for tabular datasets
+    - Do basic data cleaning
+    """
+    )
+    return
+
+
+@app.cell
+def file_handling():
     import pandas as pd
-    import numpy as np
-    import matplotlib.pyplot as plt
-    import seaborn as sns
-    return mo, pd, np, plt, sns
+
+    # Example CSV data (simulate small crop dataset)
+    crop_data_dict = {
+        "Year": [2020, 2021, 2022, 2023],
+        "Yield": [3.5, 4.0, 4.2, None],  # Notice the missing value
+        "Rainfall": [1200, 1350, 1100, 1400],
+    }
+    crop_data_df = pd.DataFrame(crop_data_dict)
+    crop_data_df.to_csv("crop_data.csv", index=False)
+
+    # Load back CSV
+    crop_data_loaded = pd.read_csv("crop_data.csv")
+
+    crop_data_loaded
+    return (crop_data_loaded,)
+
 
 @app.cell
-def __(mo):
-    mo.md("# Day 2: Working with Data and Visualization")
-    return
-
-@app.cell
-def __(mo):
-    mo.md("## 1.3 Working with Data")
-    return
-
-@app.cell
-def __(mo):
-    mo.md("### File Handling: Reading a CSV File")
-    return
-
-@app.cell
-def __(mo, pd):
-    # Sample crop dataset (simulating a CSV file)
-    crop_data = """Year,Crop,Yield,Rainfall
-2018,Wheat,3.5,450
-2019,Wheat,3.8,500
-2020,Wheat,3.2,400
-2021,Wheat,4.0,550
-2022,Wheat,3.7,480
-"""
-    # Save to a temporary CSV file
-    with open("crop_data.csv", "w") as f:
-        f.write(crop_data)
-    
-    # Read the CSV file using Pandas
-    df = pd.read_csv("crop_data.csv")
-    mo.md(f"**Loaded Crop Dataset:**\n\n{df.to_markdown(index=False)}")
-    return df, crop_data
-
-@app.cell
-def __(mo):
-    mo.md("### NumPy Arrays for Math & Stats")
-    return
-
-@app.cell
-def __(df, np, mo):
-    # Convert Yield column to NumPy array
-    yields = df['Yield'].to_numpy()
-    
-    # Basic statistics with NumPy
-    mean_yield = np.mean(yields)
-    std_yield = np.std(yields)
-    max_yield = np.max(yields)
-    
-    mo.md(f"""
-**NumPy Calculations:**
-- Mean Yield: {mean_yield:.2f} tons
-- Standard Deviation: {std_yield:.2f} tons
-- Maximum Yield: {max_yield:.2f} tons
-    """)
-    return max_yield, mean_yield, std_yield, yields
-
-@app.cell
-def __(mo):
-    mo.md("### Pandas Dataframes for Data Analysis")
-    return
-
-@app.cell
-def __(df, mo):
-    # Check for missing values
-    missing_values = df.isnull().sum()
-    
-    mo.md(f"""
-**Missing Values Check:**
-\n\n{missing_values.to_markdown()}
-\n\nNo missing values in our dataset, but in real-world data, we often need to handle them.
-    """)
-    
-    # Simulate missing value and handle it
-    df_with_missing = df.copy()
-    df_with_missing.loc[2, 'Rainfall'] = None
-    
-    mo.md("**Simulated Missing Data:**\n\n" + df_with_missing.to_markdown(index=False))
-    
+def clean_missing(crop_data_loaded):
     # Fill missing values with mean
-    df_with_missing['Rainfall'] = df_with_missing['Rainfall'].fillna(df_with_missing['Rainfall'].mean())
-    
-    mo.md("**After Filling Missing Rainfall with Mean:**\n\n" + df_with_missing.to_markdown(index=False))
-    return df_with_missing, missing_values
+    crop_data_cleaned = crop_data_loaded.fillna(crop_data_loaded["Yield"].mean())
+
+    crop_data_cleaned
+    return (crop_data_cleaned,)
+
 
 @app.cell
-def __(mo):
-    mo.md("### Exercise: Analyze Crop Dataset")
+def numpy_example():
+    import numpy as np
+
+    num_array = np.array([1, 2, 3, 4, 5])
+    num_mean = np.mean(num_array)
+    num_std = np.std(num_array)
+
+    print(f'Array: {num_array}')
+    print(f'Mean: {num_mean}')
+    print(f'Standard Deviation: {num_std}')
     return
 
-@app.cell
-def __(df, mo, np):
-    # Compute average yield
-    avg_yield = df['Yield'].mean()
-    
-    # Compute yearly trend (difference in yield year-over-year)
-    df['Yield_Change'] = df['Yield'].diff()
-    
-    mo.md(f"""
-**Exercise Results:**
-- Average Yield: {avg_yield:.2f} tons
-\n\n**Yearly Trend (Yield Change):**\n\n{df[['Year', 'Yield', 'Yield_Change']].to_markdown(index=False)}
-    """)
-    return avg_yield
 
 @app.cell
-def __(mo):
-    mo.md("## 1.4 Visualization Basics")
+def pandas_summary(crop_data_cleaned):
+    avg_yield_value = crop_data_cleaned["Yield"].mean()
+    avg_rainfall_value = crop_data_cleaned["Rainfall"].mean()
+
+    print(f'Average Yield Value: {avg_yield_value}')
+    print(f'Average Rainfall Value: {avg_rainfall_value}')
     return
 
-@app.cell
-def __(mo):
-    mo.md("### Matplotlib: Line Plot of Yield Over Years")
+
+@app.cell(hide_code=True)
+def intro_visuals(mo):
+    mo.md(
+        r"""
+    ## 2.1 Visualization Basics
+    We'll use:
+    - **Matplotlib** for plots, bar charts, histograms
+    - **Seaborn** for correlations and distributions
+    """
+    )
     return
 
-@app.cell
-def __(df, plt, mo):
-    plt.figure(figsize=(8, 5))
-    plt.plot(df['Year'], df['Yield'], marker='o', color='blue')
-    plt.title('Crop Yield Over Years')
-    plt.xlabel('Year')
-    plt.ylabel('Yield (tons)')
-    plt.grid(True)
-    mo.pyplot(plt)
-    return
 
 @app.cell
-def __(mo):
-    mo.md("### Seaborn: Scatter Plot of Rainfall vs Yield")
+def matplotlib_example(crop_data_cleaned):
+    def _():
+        import matplotlib.pyplot as plt
+
+        plt.plot(crop_data_cleaned["Year"], crop_data_cleaned["Yield"], marker="o")
+        plt.title("Crop Yield Over Years")
+        plt.xlabel("Year")
+        plt.ylabel("Yield (tons/hectare)")
+        return plt.show()
+
+
+    _()
     return
 
-@app.cell
-def __(df, sns, plt, mo):
-    plt.figure(figsize=(8, 5))
-    sns.scatterplot(data=df, x='Rainfall', y='Yield', hue='Year', size='Yield', sizes=(50, 200))
-    plt.title('Rainfall vs Crop Yield')
-    plt.xlabel('Rainfall (mm)')
-    plt.ylabel('Yield (tons)')
-    mo.pyplot(plt)
-    return
 
 @app.cell
-def __(mo):
-    mo.md("### Matplotlib: Histogram of Rainfall")
+def seaborn_example(crop_data_cleaned):
+    import seaborn as sns
+    import matplotlib.pyplot as plt
+
+    sns.scatterplot(x="Rainfall", y="Yield", data=crop_data_cleaned)
+    plt.title("Rainfall vs Yield")
+    plt.show()
     return
 
-@app.cell
-def __(df, plt, mo):
-    plt.figure(figsize=(8, 5))
-    plt.hist(df['Rainfall'], bins=5, color='green', edgecolor='black')
-    plt.title('Rainfall Distribution')
-    plt.xlabel('Rainfall (mm)')
-    plt.ylabel('Frequency')
-    mo.pyplot(plt)
+
+@app.cell(hide_code=True)
+def exercise_section(mo):
+    mo.md(
+        r"""
+    ### Exercise
+    1. Load your own CSV dataset (or modify `crop_data.csv`).
+    2. Clean missing values.
+    3. Find the average of a numeric column.
+    4. Make at least **two plots** (line chart + scatter plot).
+
+    **Tip:** Use the Pandas docs if stuck 👉 [https://pandas.pydata.org/docs/](https://pandas.pydata.org/docs/)
+    """
+    )
     return
 
-@app.cell
-def __(mo):
-    mo.md("### Seaborn: Correlation Heatmap")
+
+@app.cell(hide_code=True)
+def references_section(mo):
+    mo.md(
+        r"""
+    ## References & Resources
+    - Pandas Documentation → [https://pandas.pydata.org/docs/](https://pandas.pydata.org/docs/)
+    - NumPy Quickstart → [https://numpy.org/doc/stable/user/quickstart.html](https://numpy.org/doc/stable/user/quickstart.html)
+    - Matplotlib Tutorials → [https://matplotlib.org/stable/tutorials/index.html](https://matplotlib.org/stable/tutorials/index.html)
+    - Seaborn User Guide → [https://seaborn.pydata.org/tutorial.html](https://seaborn.pydata.org/tutorial.html)
+    """
+    )
     return
 
-@app.cell
-def __(df, sns, plt, mo):
-    plt.figure(figsize=(6, 4))
-    correlation_matrix = df[['Yield', 'Rainfall']].corr()
-    sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm')
-    plt.title('Correlation Heatmap')
-    mo.pyplot(plt)
-    return correlation_matrix
-
-@app.cell
-def __(mo):
-    mo.md("""
-### Exercise: Visualize Rainfall vs Yield
-- The scatter plot above shows the relationship between rainfall and yield.
-- Try modifying the plot (e.g., change colors, add a regression line with `sns.regplot`).
-    """)
-    return
-
-@app.cell
-def __(df, sns, plt, mo):
-    plt.figure(figsize=(8, 5))
-    sns.regplot(data=df, x='Rainfall', y='Yield', color='purple')
-    plt.title('Rainfall vs Yield with Regression Line')
-    plt.xlabel('Rainfall (mm)')
-    plt.ylabel('Yield (tons)')
-    mo.pyplot(plt)
-    return
 
 if __name__ == "__main__":
     app.run()
