@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-B2ootaw-.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-CxL0S8W7.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-D9fedIX3.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-BTCkDNvf.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-DU3aDxX5.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-CLVRCuM9.ttf" as="font" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        var scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          var element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          var hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          var newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((entries) => {
+          setHeight();
+        });
+        resizeObserver.observe(obj.contentWindow.document.body);
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>day4</title>
+    <script type="module" crossorigin src="./assets/index-D4bXoNM3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrH6PPjG.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    <marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.15.0%22%0Aapp%20%3D%20marimo.App()%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20return%20(mo%2C)%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20classification_lesson(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%204.1%20Classification%20Tasks%20(Concepts)%0A%0A%20%20%20%20%23%23%23%20What%20is%20Classification%3F%0A%20%20%20%20-%20In%20regression%20%E2%86%92%20we%20predict%20a%20**number**%20(e.g.%2C%20rainfall%2C%20yield).%0A%20%20%20%20-%20In%20classification%20%E2%86%92%20we%20predict%20a%20**category%2Flabel**%20(e.g.%2C%20healthy%20vs%20sick%20plant).%0A%0A%20%20%20%20%23%23%23%20Examples%20of%20Classification%0A%20%20%20%20-%20Email%20%E2%86%92%20spam%20or%20not%20spam%20%20%0A%20%20%20%20-%20Coconut%20%E2%86%92%20young%2C%20mature%2C%20overripe%20%20%0A%20%20%20%20-%20Medical%20%E2%86%92%20disease%20present%20or%20absent%20%20%0A%0A%20%20%20%20%23%23%23%20Common%20Algorithms%0A%20%20%20%20-%20**Logistic%20Regression**%20%E2%86%92%20Good%20for%20binary%20classification%20%20%0A%20%20%20%20-%20**Decision%20Trees**%20%E2%86%92%20Human-readable%20rules%20%20%0A%20%20%20%20-%20**Random%20Forests**%20%E2%86%92%20Many%20trees%20working%20together%20%20%0A%20%20%20%20-%20**Support%20Vector%20Machines%20(SVM)**%20%E2%86%92%20Good%20for%20clear%20boundaries%20%20%0A%20%20%20%20-%20**Neural%20Networks**%20%E2%86%92%20Powerful%20but%20complex%20%20%0A%0A%20%20%20%20---%0A%20%20%20%20**Key%20Idea%3A**%20%20%0A%20%20%20%20-%20Features%20(X)%20%E2%86%92%20the%20measurable%20input%20(like%20rainfall%2C%20size%2C%20color).%20%20%0A%20%20%20%20-%20Labels%20(y)%20%E2%86%92%20the%20category%20you%20want%20to%20predict.%20%20%0A%0A%20%20%20%20Example%3A%20%20%0A%20%20%20%20-%20X%20%3D%20%5Bweight%2C%20size%2C%20color_value%5D%20%20%0A%20%20%20%20-%20y%20%3D%20%5B%22young%22%2C%20%22mature%22%2C%20%22overripe%22%5D%20%20%0A%0A%20%20%20%20The%20model%20learns%20to%20map%20**X%20%E2%86%92%20y**.%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20classification_example()%3A%0A%20%20%20%20import%20pandas%20as%20pd%0A%20%20%20%20from%20sklearn.model_selection%20import%20train_test_split%0A%20%20%20%20from%20sklearn.linear_model%20import%20LogisticRegression%0A%20%20%20%20from%20sklearn.metrics%20import%20accuracy_score%2C%20confusion_matrix%0A%0A%20%20%20%20%23%20Example%20dataset%3A%20Plant%20height%20%26%20color%20index%20%E2%86%92%20healthy%20or%20diseased%0A%20%20%20%20clf_data%20%3D%20%7B%0A%20%20%20%20%20%20%20%20%22Height%22%3A%20%5B20%2C%2022%2C%2019%2C%2030%2C%2028%2C%2033%2C%2045%2C%2047%2C%2043%2C%2050%5D%2C%0A%20%20%20%20%20%20%20%20%22ColorIndex%22%3A%20%5B0.8%2C%200.85%2C%200.78%2C%200.9%2C%200.95%2C%201.1%2C%201.2%2C%201.25%2C%201.3%2C%201.35%5D%2C%0A%20%20%20%20%20%20%20%20%22Label%22%3A%20%5B0%2C%200%2C%200%2C%200%2C%200%2C%201%2C%201%2C%201%2C%201%2C%201%5D%2C%20%20%23%200%3DHealthy%2C%201%3DDiseased%0A%20%20%20%20%7D%0A%20%20%20%20clf_df%20%3D%20pd.DataFrame(clf_data)%0A%0A%20%20%20%20X_clf%20%3D%20clf_df%5B%5B%22Height%22%2C%20%22ColorIndex%22%5D%5D%0A%20%20%20%20y_clf%20%3D%20clf_df%5B%22Label%22%5D%0A%0A%20%20%20%20%23%20Train%2Ftest%20split%0A%20%20%20%20X_train_clf%2C%20X_test_clf%2C%20y_train_clf%2C%20y_test_clf%20%3D%20train_test_split(%0A%20%20%20%20%20%20%20%20X_clf%2C%20y_clf%2C%20test_size%3D0.3%2C%20random_state%3D42%0A%20%20%20%20)%0A%0A%20%20%20%20%23%20Train%20Logistic%20Regression%0A%20%20%20%20clf_model%20%3D%20LogisticRegression()%0A%20%20%20%20clf_model.fit(X_train_clf%2C%20y_train_clf)%0A%0A%20%20%20%20%23%20Predict%0A%20%20%20%20y_pred_clf%20%3D%20clf_model.predict(X_test_clf)%0A%0A%20%20%20%20%23%20Evaluate%0A%20%20%20%20acc_clf%20%3D%20accuracy_score(y_test_clf%2C%20y_pred_clf)%0A%20%20%20%20cm_clf%20%3D%20confusion_matrix(y_test_clf%2C%20y_pred_clf)%0A%0A%20%20%20%20%23%20Print%20results%0A%20%20%20%20print(%22%3D%3D%3D%20Sample%20Dataset%20%3D%3D%3D%22)%0A%20%20%20%20print(clf_df.head()%2C%20%22%5Cn%22)%0A%20%20%20%20print(%22%3D%3D%3D%20Predictions%20%3D%3D%3D%22)%0A%20%20%20%20print(%22True%20Labels%3A%22%2C%20list(y_test_clf.values))%0A%20%20%20%20print(%22Predicted%20Labels%3A%22%2C%20list(y_pred_clf)%2C%20%22%5Cn%22)%0A%20%20%20%20print(%22%3D%3D%3D%20Evaluation%20%3D%3D%3D%22)%0A%20%20%20%20print(f%22Accuracy%3A%20%7Bacc_clf%3A.2f%7D%22)%0A%20%20%20%20print(%22Confusion%20Matrix%3A%5Cn%22%2C%20cm_clf)%0A%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20nn_lesson(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%204.3%20Neural%20Network%20Basics%0A%0A%20%20%20%20%23%23%23%20What%20is%20a%20Neural%20Network%3F%0A%20%20%20%20-%20Inspired%20by%20how%20the%20human%20brain%20works%20%20%0A%20%20%20%20-%20Consists%20of%20**layers%20of%20neurons**%20that%20transform%20data%20step%20by%20step%20%20%0A%20%20%20%20-%20Good%20for%20**complex%20data**%20like%20images%2C%20speech%2C%20and%20text%20%20%0A%0A%20%20%20%20%23%23%23%20Structure%0A%20%20%20%20-%20**Input%20Layer**%20%E2%86%92%20raw%20features%20(pixels%2C%20measurements%2C%20etc.)%20%20%0A%20%20%20%20-%20**Hidden%20Layers**%20%E2%86%92%20extract%20patterns%20(e.g.%2C%20edges%20in%20an%20image)%20%20%0A%20%20%20%20-%20**Output%20Layer**%20%E2%86%92%20final%20prediction%20(class%20labels%20or%20values)%20%20%0A%0A%20%20%20%20%23%23%23%20Example%20(Simple)%0A%20%20%20%20Predict%20if%20a%20fruit%20is%20an%20apple%20or%20banana%3A%0A%20%20%20%20-%20Input%3A%20%5Bweight%2C%20color%2C%20length%5D%20%20%0A%20%20%20%20-%20Hidden%20layers%20learn%20**nonlinear%20patterns**%20%20%0A%20%20%20%20-%20Output%3A%20%22Apple%22%20or%20%22Banana%22%20%20%0A%0A%20%20%20%20%23%23%23%20Why%20Neural%20Networks%3F%0A%20%20%20%20-%20**Flexible**%3A%20can%20learn%20almost%20any%20function%20%20%0A%20%20%20%20-%20**Powerful**%3A%20state-of-the-art%20in%20vision%2C%20NLP%2C%20speech%20%20%0A%20%20%20%20-%20**Scales%20well**%20with%20large%20datasets%20%20%0A%0A%20%20%20%20---%0A%20%20%20%20**Note%20for%20learners%3A**%20%20%0A%20%20%20%20Implementing%20neural%20nets%20from%20scratch%20is%20heavy.%20Instead%2C%20we%20often%20use%20frameworks%20like%3A%0A%20%20%20%20-%20**scikit-learn**%20(basic%20NN%3A%20%60MLPClassifier%60)%0A%20%20%20%20-%20**PyTorch**%20or%20**TensorFlow**%20(deep%20learning%2C%20advanced)%0A%0A%20%20%20%20In%20this%20course%2C%20we%E2%80%99ll%20keep%20it%20simple%20%E2%86%92%20focus%20on%20**concepts**%20and%20light%20demos.%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20exercise_day4(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%23%20Exercise%3A%20Try%20Your%20Own%20Classification%0A%20%20%20%201.%20Create%20a%20dataset%20(e.g.%2C%20%60hours_slept%60%20vs%20%60exam_passed%60%20%E2%86%92%201%20or%200).%20%20%0A%20%20%20%202.%20Train%20a%20**Logistic%20Regression**%20or%20**Decision%20Tree**%20model.%20%20%0A%20%20%20%203.%20Test%20and%20evaluate%20using%20**accuracy**.%20%20%0A%20%20%20%204.%20Bonus%3A%20Try%20changing%20the%20dataset%20to%20see%20how%20accuracy%20changes.%20%20%0A%0A%20%20%20%20**Helpful%20link%3A**%20%5BScikit-learn%20Classification%20Guide%5D(https%3A%2F%2Fscikit-learn.org%2Fstable%2Fsupervised_learning.html%23supervised-learning)%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20references_day4(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%20References%20%26%20Resources%0A%20%20%20%20-%20scikit-learn%20Classification%20%E2%86%92%20%5Bhttps%3A%2F%2Fscikit-learn.org%2Fstable%2Fsupervised_learning.html%5D(https%3A%2F%2Fscikit-learn.org%2Fstable%2Fsupervised_learning.html)%20%20%0A%20%20%20%20-%20Logistic%20Regression%20Guide%20%E2%86%92%20%5Bhttps%3A%2F%2Fscikit-learn.org%2Fstable%2Fmodules%2Flinear_model.html%23logistic-regression%5D(https%3A%2F%2Fscikit-learn.org%2Fstable%2Fmodules%2Flinear_model.html%23logistic-regression)%20%20%0A%20%20%20%20-%20Neural%20Networks%20Basics%20(short%20intro)%20%E2%86%92%20%5Bhttps%3A%2F%2Fsklearn.org%2Fstable%2Fmodules%2Fneural_networks_supervised.html%5D(https%3A%2F%2Fscikit-learn.org%2Fstable%2Fmodules%2Fneural_networks_supervised.html)%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <!-- This is a portal for the data editor to render in -->
+    <div id="portal" data-testid="glide-portal" style="position: fixed; left: 0; top: 0; z-index: 9999"></div>
+    <script data-marimo="true">
+      window.__MARIMO_MOUNT_CONFIG__ = {
+            "filename": "notebook.py",
+            "mode": "edit",
+            "version": "0.15.0",
+            "serverToken": "unused",
+            "config": {"ai": {"models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "copilot": false}, "display": {"cell_output": "above", "code_editor_font_size": 14, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": false, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": true}}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": true, "auto_reload": "off", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "compact"},
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+        };
+    </script>
+  </body>
+</html>

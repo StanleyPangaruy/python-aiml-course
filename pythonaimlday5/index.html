@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-B2ootaw-.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-CxL0S8W7.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-D9fedIX3.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-BTCkDNvf.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-DU3aDxX5.ttf" as="font" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-CLVRCuM9.ttf" as="font" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        var scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          var element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          var hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          var newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((entries) => {
+          setHeight();
+        });
+        resizeObserver.observe(obj.contentWindow.document.body);
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>day5</title>
+    <script type="module" crossorigin src="./assets/index-D4bXoNM3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrH6PPjG.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    <marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.15.0%22%0Aapp%20%3D%20marimo.App()%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20return%20(mo%2C)%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20cnn_lesson(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%205.1%20Deep%20Learning%20%26%20CNNs%20(Conceptual%20Introduction)%0A%0A%20%20%20%20%23%23%23%20Why%20Deep%20Learning%3F%0A%20%20%20%20-%20Works%20very%20well%20for%20**images%2C%20audio%2C%20and%20text**%0A%20%20%20%20-%20Learns%20patterns%20**automatically**%20(edges%2C%20shapes%2C%20textures)%0A%20%20%20%20-%20Outperforms%20traditional%20ML%20when%20lots%20of%20data%20is%20available%0A%0A%20%20%20%20%23%23%23%20Convolutional%20Neural%20Networks%20(CNNs)%0A%20%20%20%20-%20Special%20type%20of%20neural%20network%20for%20**image%20data**%0A%20%20%20%20-%20Uses%20**convolution%20filters**%20to%20detect%20patterns%3A%0A%20%20%20%20%20%20-%20Early%20layers%3A%20edges%2C%20colors%0A%20%20%20%20%20%20-%20Deeper%20layers%3A%20textures%2C%20shapes%0A%20%20%20%20%20%20-%20Final%20layers%3A%20objects%0A%0A%20%20%20%20%23%23%23%20Structure%20of%20a%20CNN%0A%20%20%20%201.%20**Input%20Layer**%20%E2%86%92%20raw%20pixels%0A%20%20%20%202.%20**Convolutional%20Layers**%20%E2%86%92%20detect%20patterns%0A%20%20%20%203.%20**Pooling%20Layers**%20%E2%86%92%20reduce%20size%20(keep%20important%20info)%0A%20%20%20%204.%20**Fully%20Connected%20Layers**%20%E2%86%92%20make%20the%20final%20decision%0A%20%20%20%205.%20**Output%20Layer**%20%E2%86%92%20class%20label%20(e.g.%2C%20cat%2C%20dog%2C%20coconut%20stage)%0A%0A%20%20%20%20---%0A%20%20%20%20%23%23%23%20Transfer%20Learning%0A%20%20%20%20-%20Instead%20of%20training%20from%20scratch%2C%20we%20use%20a%20**pretrained%20CNN**%0A%20%20%20%20-%20Example%3A%20ResNet%2C%20VGG%2C%20MobileNet%20(trained%20on%20ImageNet)%0A%20%20%20%20-%20We%20%22transfer%22%20the%20knowledge%20to%20our%20own%20dataset%20(fine-tuning)%0A%0A%20%20%20%20---%0A%20%20%20%20**Key%20Idea%3A**%20CNNs%20are%20powerful%2C%20but%20they%20need%3A%0A%20%20%20%20-%20Lots%20of%20data%0A%20%20%20%20-%20High%20compute%20power%20(GPUs)%0A%20%20%20%20-%20Good%20preprocessing%0A%0A%20%20%20%20For%20beginners%2C%20it's%20enough%20to%20**understand%20the%20concept**%20and%20try%20small%20demos.%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20cnn_demo()%3A%0A%20%20%20%20import%20matplotlib.pyplot%20as%20plt%0A%20%20%20%20from%20sklearn.datasets%20import%20load_digits%0A%20%20%20%20from%20sklearn.model_selection%20import%20train_test_split%0A%20%20%20%20from%20sklearn.linear_model%20import%20LogisticRegression%0A%20%20%20%20from%20sklearn.metrics%20import%20accuracy_score%0A%0A%20%20%20%20%23%20Load%20small%20image%20dataset%20(8x8%20digit%20images)%0A%20%20%20%20digits%20%3D%20load_digits()%0A%20%20%20%20X%20%3D%20digits.images%0A%20%20%20%20y%20%3D%20digits.target%0A%0A%20%20%20%20%23%20Flatten%20images%20(64%20features%20per%20sample)%0A%20%20%20%20n_samples%20%3D%20len(X)%0A%20%20%20%20X_flat%20%3D%20X.reshape((n_samples%2C%20-1))%0A%0A%20%20%20%20%23%20Split%20data%0A%20%20%20%20X_train%2C%20X_test%2C%20y_train%2C%20y_test%20%3D%20train_test_split(%0A%20%20%20%20%20%20%20%20X_flat%2C%20y%2C%20test_size%3D0.3%2C%20random_state%3D42%0A%20%20%20%20)%0A%0A%20%20%20%20%23%20Train%20simple%20classifier%20(not%20a%20real%20CNN%2C%20but%20works%20on%20images)%0A%20%20%20%20clf%20%3D%20LogisticRegression(max_iter%3D5000)%0A%20%20%20%20clf.fit(X_train%2C%20y_train)%0A%0A%20%20%20%20%23%20Predict%0A%20%20%20%20y_pred%20%3D%20clf.predict(X_test)%0A%20%20%20%20acc%20%3D%20accuracy_score(y_test%2C%20y_pred)%0A%0A%20%20%20%20%23%20Show%20some%20images%0A%20%20%20%20fig%2C%20axes%20%3D%20plt.subplots(1%2C%205%2C%20figsize%3D(10%2C%203))%0A%20%20%20%20for%20i%2C%20ax%20in%20enumerate(axes)%3A%0A%20%20%20%20%20%20%20%20ax.imshow(X_test%5Bi%5D.reshape(8%2C%208)%2C%20cmap%3D%22gray%22)%0A%20%20%20%20%20%20%20%20ax.set_title(f%22Pred%3A%20%7By_pred%5Bi%5D%7D%22)%0A%20%20%20%20%20%20%20%20ax.axis(%22off%22)%0A%20%20%20%20plt.show()%0A%0A%20%20%20%20print(%22Digits%20Dataset%20Classification%20Accuracy%3A%22%2C%20round(acc%2C%202))%0A%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20outcomes_day5(mo)%3A%0A%20%20%20%20mo.md(%0A%20%20%20%20%20%20%20%20r%22%22%22%0A%20%20%20%20%23%23%20Wrap-up%3A%20What%20You%20Learned%0A%0A%20%20%20%20By%20the%20end%20of%20this%205-day%20course%2C%20you%20can%3A%0A%20%20%20%20-%20Write%20and%20debug%20basic%20Python%20programs%0A%20%20%20%20-%20Use%20lists%2C%20dicts%2C%20and%20loops%20for%20problem-solving%0A%20%20%20%20-%20Work%20with%20data%20using%20**NumPy**%20and%20**Pandas**%0A%20%20%20%20-%20Create%20plots%20with%20**Matplotlib**%20and%20**Seaborn**%0A%20%20%20%20-%20Understand%20how%20images%20are%20represented%20as%20data%0A%20%20%20%20-%20Train%20and%20evaluate%20simple%20ML%20models%0A%20%20%20%20-%20Explain%20how%20CNNs%20work%20for%20images%0A%20%20%20%20-%20Run%20small%20demos%20with%20image%20classification%0A%0A%20%20%20%20---%0A%20%20%20%20%23%23%20Next%20Steps%20(Self-Study)%0A%20%20%20%20-%20Learn%20more%20about%20**deep%20learning**%20with%20frameworks%3A%0A%20%20%20%20%20%20-%20%5BKeras%20CNN%20Examples%5D(https%3A%2F%2Fkeras.io%2Fexamples%2Fvision%2F)%0A%20%20%20%20%20%20-%20%5BPyTorch%20Tutorials%5D(https%3A%2F%2Fpytorch.org%2Ftutorials%2F)%0A%20%20%20%20%20%20-%20%5Bfast.ai%20Practical%20Deep%20Learning%5D(https%3A%2F%2Fcourse.fast.ai%2F)%0A%20%20%20%20-%20Practice%20on%20real%20datasets%20(e.g.%2C%20%5BKaggle%5D(https%3A%2F%2Fwww.kaggle.com%2F))%0A%20%20%20%20-%20Try%20transfer%20learning%20with%20a%20pretrained%20model%20(MobileNet%2C%20ResNet%2C%20etc.)%0A%20%20%20%20%22%22%22%0A%20%20%20%20)%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <!-- This is a portal for the data editor to render in -->
+    <div id="portal" data-testid="glide-portal" style="position: fixed; left: 0; top: 0; z-index: 9999"></div>
+    <script data-marimo="true">
+      window.__MARIMO_MOUNT_CONFIG__ = {
+            "filename": "notebook.py",
+            "mode": "edit",
+            "version": "0.15.0",
+            "serverToken": "unused",
+            "config": {"ai": {"models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "copilot": false}, "display": {"cell_output": "above", "code_editor_font_size": 14, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": false, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": true}}, "package_management": {"manager": "uv"}, "runtime": {"auto_instantiate": true, "auto_reload": "off", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "compact"},
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+        };
+    </script>
+  </body>
+</html>

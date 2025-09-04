@@ -18,7 +18,7 @@ def _():
 def lesson_images(mo):
     mo.md(
         r"""
-    ## 2.1 Images as Data (Concepts & Lessons)
+    ## 3.1 Images as Data (Concepts & Lessons)
 
     In Python, images are just **arrays of pixels**:
     - A grayscale image is a 2D array (height × width).
@@ -80,7 +80,7 @@ def lesson_images(mo):
 def intro_ml(mo):
     mo.md(
         r"""
-    ## 2.2 Introduction to Machine Learning Concepts
+    ## 3.2 Introduction to Machine Learning Concepts
     We'll learn:
     - What is ML (supervised vs unsupervised)
     - Typical ML workflow:
